@@ -1,0 +1,96 @@
+/* =========================================
+   VARIABLES.CSS — Tokens du design system
+   Modifier ici pour changer l'apparence
+   globale du système.
+   ========================================= */
+
+:root {
+
+  /* ---- Couleurs primaires ---- */
+  --color-primary-50:  #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-300: #a5b4fc;
+  --color-primary-500: #6366f1;
+  --color-primary-700: #4338ca;
+  --color-primary-900: #1e1b4b;
+
+  /* ---- Neutres ---- */
+  --color-neutral-50:  #f9fafb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-500: #6b7280;
+  --color-neutral-700: #374151;
+  --color-neutral-900: #111827;
+
+  /* ---- Sémantiques ---- */
+  --color-success:        #16a34a;
+  --color-success-light:  #dcfce7;
+  --color-success-text:   #14532d;
+
+  --color-warning:        #d97706;
+  /*--color-warning-light:  #fef3c7;  */
+  /*--color-warning-light:  #FFF4E0;  */
+  --color-warning-light:  #FFF9C4;
+  --color-warning-text:   #78350f;
+
+  --color-danger:         #dc2626;
+  --color-danger-light:   #fee2e2;
+  --color-danger-text:    #7f1d1d;
+
+  --color-info:           #0284c7;
+  --color-info-light:     #e0f2fe;
+  --color-info-text:      #0c4a6e;
+
+  /* ---- Typographie ---- */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-sans:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'DM Mono', 'Courier New', monospace;
+
+  --font-size-xs:      11px;
+  --font-size-sm:      13px;
+  --font-size-base:    16px;
+  --font-size-lg:      18px;
+  --font-size-xl:      24px;
+  --font-size-2xl:     32px;
+  --font-size-3xl:     40px;
+  --font-size-display: 56px;
+
+  --line-height-tight:  1.2;
+  --line-height-normal: 1.6;
+  --line-height-loose:  1.8;
+
+  /* ---- Espacements ---- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---- Rayons ---- */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* ---- Ombres ---- */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:  0 4px 12px rgba(0,0,0,.10), 0 2px 4px rgba(0,0,0,.06);
+  --shadow-lg:  0 10px 32px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.06);
+  --shadow-focus: 0 0 0 3px rgba(99,102,241,.35);
+
+  /* ---- Transitions ---- */
+  --transition-fast:   120ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow:   350ms ease;
+
+  /* ---- Mise en page ---- */
+  --sidebar-width:     240px;
+  --content-max-width: 800px;
+  --border-color:      var(--color-neutral-300);
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System — Composants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-mark">DS</span>
+      <span class="logo-text">Design System</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#colors" class="nav-item active">Couleurs</a>
+      <a href="#typography" class="nav-item">Typographie</a>
+      <a href="#buttons" class="nav-item">Boutons</a>
+      <a href="#forms" class="nav-item">Formulaires</a>
+      <a href="#cards" class="nav-item">Cartes</a>
+      <a href="#badges" class="nav-item">Badges</a>
+      <a href="#alerts" class="nav-item">Alertes</a>
+    </nav>
+    <div class="sidebar-footer">v1.0.0</div>
+  </aside>
+
+  <main class="main">
+
+    <header class="page-header">
+      <p class="page-eyebrow">Documentation</p>
+      <h1 class="page-title">Design System</h1>
+      <p class="page-subtitle">Bibliothèque de composants HTML/CSS réutilisables — pensés pour la cohérence et la maintenabilité.</p>
+    </header>
+
+    <!-- COULEURS -->
+    <section id="colors" class="section">
+      <h2 class="section-title">Couleurs</h2>
+      <p class="section-desc">Palette complète définie via des variables CSS. Utiliser toujours les variables, jamais les valeurs hexadécimales directement.</p>
+
+      <h3 class="subsection-title">Primaires</h3>
+      <div class="color-grid">
+        <div class="color-swatch" style="background:var(--color-primary-900)"><span>900</span></div>
+        <div class="color-swatch" style="background:var(--color-primary-700)"><span>700</span></div>
+        <div class="color-swatch" style="background:var(--color-primary-500)"><span>500</span></div>
+        <div class="color-swatch light" style="background:var(--color-primary-300)"><span>300</span></div>
+        <div class="color-swatch light" style="background:var(--color-primary-100)"><span>100</span></div>
+        <div class="color-swatch light" style="background:var(--color-primary-50)"><span>50</span></div>
+      </div>
+
+      <h3 class="subsection-title">Neutres</h3>
+      <div class="color-grid">
+        <div class="color-swatch" style="background:var(--color-neutral-900)"><span>900</span></div>
+        <div class="color-swatch" style="background:var(--color-neutral-700)"><span>700</span></div>
+        <div class="color-swatch" style="background:var(--color-neutral-500)"><span>500</span></div>
+        <div class="color-swatch light" style="background:var(--color-neutral-300)"><span>300</span></div>
+        <div class="color-swatch light" style="background:var(--color-neutral-100)"><span>100</span></div>
+        <div class="color-swatch light" style="background:var(--color-neutral-50)"><span>50</span></div>
+      </div>
+
+      <h3 class="subsection-title">Sémantiques</h3>
+      <div class="color-grid">
+        <div class="color-swatch semantic success"><span>Success</span></div>
+        <div class="color-swatch semantic warning"><span>Warning</span></div>
+        <div class="color-swatch semantic danger"><span>Danger</span></div>
+        <div class="color-swatch semantic info"><span>Info</span></div>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHIE -->
+    <section id="typography" class="section">
+      <h2 class="section-title">Typographie</h2>
+      <p class="section-desc">Deux familles : <code>DM Serif Display</code> pour les titres, <code>DM Sans</code> pour le corps. <code>DM Mono</code> pour le code.</p>
+
+      <div class="type-showcase">
+        <div class="type-row">
+          <span class="type-label">Display / 56px</span>
+          <p class="text-display">Aa — Titre héroïque</p>
+        </div>
+        <div class="type-row">
+          <span class="type-label">H1 / 40px</span>
+          <h1 class="demo-h1">Titre principal</h1>
+        </div>
+        <div class="type-row">
+          <span class="type-label">H2 / 32px</span>
+          <h2 class="demo-h2">Titre de section</h2>
+        </div>
+        <div class="type-row">
+          <span class="type-label">H3 / 24px</span>
+          <h3 class="demo-h3">Sous-section</h3>
+        </div>
+        <div class="type-row">
+          <span class="type-label">Body / 16px</span>
+          <p class="text-body">Le texte courant utilise DM Sans en 400. Lisible, neutre et agréable sur tous les fonds.</p>
+        </div>
+        <div class="type-row">
+          <span class="type-label">Small / 13px</span>
+          <p class="text-small">Texte secondaire, légendes, métadonnées.</p>
+        </div>
+        <div class="type-row">
+          <span class="type-label">Mono / 14px</span>
+          <code class="text-mono">const hello = "world";</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOUTONS -->
+    <section id="buttons" class="section">
+      <h2 class="section-title">Boutons</h2>
+      <p class="section-desc">Trois variantes × trois tailles × états interactifs complets.</p>
+
+      <h3 class="subsection-title">Variantes</h3>
+      <div class="component-row">
+        <button class="btn btn-primary">Primaire</button>
+        <button class="btn btn-secondary">Secondaire</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-danger">Danger</button>
+        <button class="btn btn-primary" disabled>Désactivé</button>
+      </div>
+
+      <h3 class="subsection-title">Tailles</h3>
+      <div class="component-row align-center">
+        <button class="btn btn-primary btn-sm">Petit</button>
+        <button class="btn btn-primary">Moyen</button>
+        <button class="btn btn-primary btn-lg">Grand</button>
+      </div>
+
+      <h3 class="subsection-title">Avec icônes</h3>
+      <div class="component-row">
+        <button class="btn btn-primary">
+          <svg class="btn-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Ajouter
+        </button>
+        <button class="btn btn-secondary">
+          Télécharger
+          <svg class="btn-icon" viewBox="0 0 16 16" fill="none"><path d="M8 3v7M5 8l3 3 3-3M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- FORMULAIRES -->
+    <section id="forms" class="section">
+      <h2 class="section-title">Formulaires</h2>
+      <p class="section-desc">Champs, sélecteurs et cases à cocher avec gestion des états.</p>
+
+      <div class="form-demo">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="label" for="f-name">Prénom</label>
+            <input class="input" type="text" id="f-name" placeholder="Marie" />
+          </div>
+          <div class="form-group">
+            <label class="label" for="f-last">Nom</label>
+            <input class="input" type="text" id="f-last" placeholder="Dupont" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="label" for="f-email">Email</label>
+          <input class="input" type="email" id="f-email" placeholder="marie@exemple.fr" />
+          <p class="input-hint">Jamais partagé avec des tiers.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="label" for="f-role">Rôle</label>
+          <select class="input select" id="f-role">
+            <option>Développeur</option>
+            <option>Designer</option>
+            <option>Chef de projet</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="label" for="f-msg">Message</label>
+          <textarea class="input textarea" id="f-msg" rows="3" placeholder="Votre message…"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="label">État des champs</label>
+          <input class="input input-success" type="text" value="Valeur valide" readonly />
+          <input class="input input-error" type="text" value="Valeur invalide" readonly style="margin-top:8px" />
+          <p class="input-error-msg">Ce champ est requis.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="label">Options</label>
+          <label class="checkbox-label">
+            <input type="checkbox" class="checkbox" checked /> Recevoir les notifications
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" class="checkbox" /> Abonnement newsletter
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="label">Radios</label>
+          <label class="radio-label"><input type="radio" name="plan" class="radio" checked /> Gratuit</label>
+          <label class="radio-label"><input type="radio" name="plan" class="radio" /> Pro</label>
+          <label class="radio-label"><input type="radio" name="plan" class="radio" /> Entreprise</label>
+        </div>
+
+        <button class="btn btn-primary">Envoyer</button>
+      </div>
+    </section>
+
+    <!-- CARTES -->
+    <section id="cards" class="section">
+      <h2 class="section-title">Cartes</h2>
+      <div class="cards-grid">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">★</div>
+            <h3 class="card-title">Composant simple</h3>
+          </div>
+          <p class="card-body">Une carte basique avec en-tête, corps et pied de page. Utilisée pour du contenu groupé.</p>
+          <div class="card-footer">
+            <button class="btn btn-ghost btn-sm">Annuler</button>
+            <button class="btn btn-primary btn-sm">Confirmer</button>
+          </div>
+        </div>
+
+        <div class="card card-highlighted">
+          <div class="card-badge">Recommandé</div>
+          <div class="card-header">
+            <div class="card-icon">◈</div>
+            <h3 class="card-title">Plan Pro</h3>
+          </div>
+          <p class="card-body">Carte mise en avant avec badge et bordure accentuée. Idéale pour le pricing.</p>
+          <div class="card-footer">
+            <button class="btn btn-primary btn-sm" style="width:100%">Choisir ce plan</button>
+          </div>
+        </div>
+
+        <div class="card card-horizontal">
+          <div class="card-thumb"></div>
+          <div class="card-content">
+            <h3 class="card-title">Carte horizontale</h3>
+            <p class="card-body">Variante avec vignette latérale. Pour des listes d'articles ou de médias.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BADGES -->
+    <section id="badges" class="section">
+      <h2 class="section-title">Badges</h2>
+      <div class="component-row flex-wrap">
+        <span class="badge badge-default">Default</span>
+        <span class="badge badge-primary">Primaire</span>
+        <span class="badge badge-success">Succès</span>
+        <span class="badge badge-warning">Avertissement</span>
+        <span class="badge badge-danger">Erreur</span>
+        <span class="badge badge-info">Info</span>
+        <span class="badge badge-outline">Outline</span>
+      </div>
+    </section>
+
+    <!-- ALERTES -->
+    <section id="alerts" class="section">
+      <h2 class="section-title">Alertes</h2>
+      <div class="alerts-stack">
+        <div class="alert alert-success">
+          <span class="alert-icon">✓</span>
+          <div><strong>Succès</strong> — Vos modifications ont bien été enregistrées.</div>
+        </div>
+        <div class="alert alert-warning">
+          <span class="alert-icon">⚠</span>
+          <div><strong>Attention</strong> — Cette action est irréversible.</div>
+        </div>
+        <div class="alert alert-danger">
+          <span class="alert-icon">✕</span>
+          <div><strong>Erreur</strong> — Une erreur est survenue. Réessayez plus tard.</div>
+        </div>
+        <div class="alert alert-info">
+          <span class="alert-icon">i</span>
+          <div><strong>Info</strong> — La mise à jour sera disponible demain.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navItems.forEach(n => n.classList.remove('active'));
+          const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
