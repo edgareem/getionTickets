@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GetionTickets — Espace client</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">GT</div>
+      <span class="logo-text">GetionTickets</span>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-role" style="color:#0284c7">Utilisateur client</div>
+      <div class="sidebar-name">Marie Dupont</div>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="showSection('tickets', this)">
+        <span class="nav-icon">◫</span> Mes tickets
+      </button>
+      <button class="nav-item" onclick="showSection('nouveau', this)">
+        <span class="nav-icon">+</span> Nouveau ticket
+      </button>
+    </nav>
+    <a href="index.html" class="nav-item nav-logout">⏻ &nbsp;Se déconnecter</a>
+    <div class="sidebar-footer">v1.0.0</div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- ════════════════════════════════════
+         SECTION : LISTE DES TICKETS
+    ════════════════════════════════════ -->
+    <section id="sec-tickets" class="section active">
+
+      <div class="page-header">
+        <p class="page-eyebrow">Mes tickets</p>
+        <div class="page-header-row">
+          <div>
+            <h1 class="page-title">Tableau de bord</h1>
+            <p class="page-subtitle">Suivez l'état de vos demandes de support.</p>
+          </div>
+          <button class="btn btn-primary" onclick="showSection('nouveau', null)">
+            + Nouveau ticket
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Ouverts</div>
+          <div class="stat-value" style="color:var(--info)">2</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">En cours</div>
+          <div class="stat-value" style="color:var(--primary-500)">1</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Résolus</div>
+          <div class="stat-value" style="color:var(--success)">1</div>
+        </div>
+      </div>
+
+      <!-- Filtres -->
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterTickets('TOUS', this)">Tous</button>
+        <button class="filter-btn" onclick="filterTickets('OUVERT', this)">Ouvert</button>
+        <button class="filter-btn" onclick="filterTickets('EN_COURS', this)">En cours</button>
+        <button class="filter-btn" onclick="filterTickets('RESOLU', this)">Résolu</button>
+      </div>
+
+      <!-- Tableau -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Titre</th><th>Statut</th><th>Priorité</th><th>Catégorie</th><th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="tickets-tbody">
+            <!-- Rempli par JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION : NOUVEAU TICKET
+    ════════════════════════════════════ -->
+    <section id="sec-nouveau" class="section">
+
+      <div class="page-header">
+        <p class="page-eyebrow">Tickets</p>
+        <h1 class="page-title">Nouveau ticket</h1>
+        <p class="page-subtitle">Décrivez votre problème pour que notre équipe puisse vous aider.</p>
+      </div>
+
+      <div class="form-card gap-stack" id="form-ticket">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="t-titre">Titre *</label>
+            <input id="t-titre" class="input" placeholder="Ex. Connexion impossible…"/>
+            <span id="t-titre-err" class="input-error" style="display:none">Ce champ est requis.</span>
+          </div>
+          <div class="form-group">
+            <label for="t-prio">Priorité</label>
+            <select id="t-prio" class="select">
+              <option value="BASSE">Basse</option>
+              <option value="MOYENNE" selected>Moyenne</option>
+              <option value="HAUTE">Haute</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="t-cat">Catégorie</label>
+          <select id="t-cat" class="select">
+            <option>RESEAU</option>
+            <option>IMPRESSION</option>
+            <option>FACTURATION</option>
+            <option selected>APPLICATION</option>
+            <option>AUTRE</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="t-desc">Description *</label>
+          <textarea id="t-desc" class="textarea" rows="4" placeholder="Décrivez le problème en détail…"></textarea>
+          <span id="t-desc-err" class="input-error" style="display:none">Ce champ est requis.</span>
+        </div>
+        <div class="row">
+          <button class="btn btn-ghost" onclick="showSection('tickets', null)">Annuler</button>
+          <button class="btn btn-primary" onclick="soumettreTicket()">Créer le ticket</button>
+        </div>
+      </div>
+
+      <!-- Confirmation (masquée par défaut) -->
+      <div id="form-success" style="display:none; text-align:center; padding:60px 32px;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--success-light);color:var(--success);display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;margin-bottom:16px">✓</div>
+        <h2 style="font-family:var(--font-display);font-size:24px;color:var(--n-900);font-weight:400;margin-bottom:8px">Ticket créé !</h2>
+        <p style="font-size:14px;color:var(--n-500);margin-bottom:24px">Votre ticket a été soumis. Notre équipe va le traiter prochainement.</p>
+        <button class="btn btn-primary" onclick="showSection('tickets', null)">Retour à mes tickets</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION : DÉTAIL TICKET
+    ════════════════════════════════════ -->
+    <section id="sec-detail" class="section">
+
+      <div class="back-bar">
+        <button class="back-btn" onclick="showSection('tickets', null)">← Retour</button>
+        <span class="breadcrumb-sep">·</span>
+        <span class="breadcrumb-id" id="detail-id">Ticket #—</span>
+      </div>
+
+      <div class="detail-layout">
+
+        <!-- Colonne principale -->
+        <div class="gap-stack">
+
+          <!-- Titre + description -->
+          <div class="card">
+            <div class="row-between" style="margin-bottom:12px">
+              <h2 id="detail-titre" style="font-family:var(--font-display);font-size:24px;color:var(--n-900);font-weight:400;flex:1"></h2>
+              <span id="detail-statut-badge"></span>
+            </div>
+            <p id="detail-desc" style="font-size:14px;color:var(--n-700);line-height:1.7"></p>
+          </div>
+
+          <!-- Onglets commentaires / historique -->
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('commentaires', this)">Commentaires</button>
+            <button class="tab-btn" onclick="switchTab('historique', this)">Historique</button>
+          </div>
+
+          <!-- Commentaires -->
+          <div id="tab-commentaires" class="tab-panel active">
+            <div id="comment-list" class="comment-list"></div>
+            <div class="comment-input-row">
+              <input id="comment-input" class="input" placeholder="Ajouter un commentaire…"
+                onkeydown="if(event.key==='Enter') ajouterCommentaire()"/>
+              <button class="btn btn-primary" onclick="ajouterCommentaire()">Envoyer</button>
+            </div>
+          </div>
+
+          <!-- Historique -->
+          <div id="tab-historique" class="tab-panel">
+            <div id="history-list" class="history-list"></div>
+          </div>
+        </div>
+
+        <!-- Colonne méta -->
+        <div class="gap-stack">
+          <div class="card meta-card" id="detail-meta">
+            <!-- Rempli par JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+
+<script src="js/client.js"></script>
+</body>
+</html>

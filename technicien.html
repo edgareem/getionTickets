@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GetionTickets — Espace technicien</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">GT</div>
+      <span class="logo-text">GetionTickets</span>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-role" style="color:var(--success)">Technicien</div>
+      <div class="sidebar-name">Marc Dubois</div>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="showSection('tickets', this)">
+        <span class="nav-icon">◫</span> Tous les tickets
+      </button>
+      <button class="nav-item" onclick="showSection('mes', this)">
+        <span class="nav-icon">◉</span> Mes tickets
+      </button>
+    </nav>
+    <a href="index.html" class="nav-item nav-logout">⏻ &nbsp;Se déconnecter</a>
+    <div class="sidebar-footer">v1.0.0</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ════════════════════════════════════
+         SECTION : TOUS LES TICKETS
+    ════════════════════════════════════ -->
+    <section id="sec-tickets" class="section active">
+      <div class="page-header">
+        <p class="page-eyebrow">Tickets</p>
+        <h1 class="page-title">Tous les tickets</h1>
+        <p class="page-subtitle">Consultez et prenez en charge les tickets du système.</p>
+      </div>
+
+      <div class="filters" id="filters-tous">
+        <button class="filter-btn active" onclick="filterStatut('TOUS', this, 'tous')">Tous</button>
+        <button class="filter-btn" onclick="filterStatut('OUVERT', this, 'tous')">Ouvert</button>
+        <button class="filter-btn" onclick="filterStatut('EN_COURS', this, 'tous')">En cours</button>
+        <button class="filter-btn" onclick="filterStatut('RESOLU', this, 'tous')">Résolu</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Titre</th><th>Statut</th><th>Priorité</th>
+            <th>Responsable</th><th>Entreprise</th><th>Date</th>
+          </tr></thead>
+          <tbody id="tbody-tous"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION : MES TICKETS
+    ════════════════════════════════════ -->
+    <section id="sec-mes" class="section">
+      <div class="page-header">
+        <p class="page-eyebrow">Tickets</p>
+        <h1 class="page-title">Mes tickets</h1>
+        <p class="page-subtitle">Les tickets dont vous êtes responsable ou observateur.</p>
+      </div>
+      <div class="filters" id="filters-mes">
+        <button class="filter-btn active" onclick="filterStatut('TOUS', this, 'mes')">Tous</button>
+        <button class="filter-btn" onclick="filterStatut('OUVERT', this, 'mes')">Ouvert</button>
+        <button class="filter-btn" onclick="filterStatut('EN_COURS', this, 'mes')">En cours</button>
+        <button class="filter-btn" onclick="filterStatut('RESOLU', this, 'mes')">Résolu</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Titre</th><th>Statut</th><th>Priorité</th>
+            <th>Responsable</th><th>Entreprise</th><th>Date</th>
+          </tr></thead>
+          <tbody id="tbody-mes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION : DÉTAIL TICKET
+    ════════════════════════════════════ -->
+    <section id="sec-detail" class="section">
+      <div class="back-bar">
+        <button class="back-btn" id="back-btn" onclick="retourListe()">← Retour</button>
+        <span class="breadcrumb-sep">·</span>
+        <span class="breadcrumb-id" id="detail-id">Ticket #—</span>
+        <span style="margin-left:auto;font-size:12px;color:var(--n-500)" id="detail-entreprise"></span>
+      </div>
+
+      <!-- Alerte : prendre en charge -->
+      <div id="alerte-prendre" class="alert alert-info" style="margin-bottom:16px;display:none">
+        <span class="alert-icon">i</span>
+        <div style="flex:1">Ce ticket n'a pas encore de responsable.</div>
+        <button class="btn btn-primary btn-sm" onclick="prendreEnCharge()">Prendre en charge</button>
+      </div>
+
+      <!-- Panel actions responsable -->
+      <div id="panel-actions" class="action-panel" style="margin-bottom:20px;display:none">
+        <div class="action-panel-title">Actions responsable</div>
+        <div class="row" style="gap:8px;flex-wrap:wrap" id="action-btns"></div>
+      </div>
+
+      <div class="detail-layout">
+        <!-- Colonne principale -->
+        <div class="gap-stack">
+          <div class="card">
+            <div class="row-between" style="margin-bottom:12px">
+              <h2 id="detail-titre" style="font-family:var(--font-display);font-size:24px;color:var(--n-900);font-weight:400;flex:1"></h2>
+              <div style="display:flex;gap:6px" id="detail-badges"></div>
+            </div>
+            <p id="detail-desc" style="font-size:14px;color:var(--n-700);line-height:1.7"></p>
+          </div>
+
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('comm', this)">Commentaires</button>
+            <button class="tab-btn" onclick="switchTab('hist', this)">Historique</button>
+          </div>
+          <div id="tab-comm" class="tab-panel active">
+            <div id="comment-list" class="comment-list"></div>
+            <div id="comment-form" class="comment-input-row" style="display:none">
+              <input id="comment-input" class="input" placeholder="Ajouter un commentaire…"
+                onkeydown="if(event.key==='Enter') ajouterCommentaire()"/>
+              <button class="btn btn-primary" onclick="ajouterCommentaire()">Envoyer</button>
+            </div>
+            <div id="comment-blocked" class="alert alert-warning" style="display:none;margin-top:12px">
+              <span class="alert-icon">⚠</span>
+              <div>Vous devez être participant (responsable ou observateur) pour commenter.</div>
+            </div>
+          </div>
+          <div id="tab-hist" class="tab-panel">
+            <div id="history-list" class="history-list"></div>
+          </div>
+        </div>
+
+        <!-- Colonne méta -->
+        <div class="gap-stack">
+          <div class="card meta-card" id="detail-meta"></div>
+          <div class="card" id="card-participants">
+            <div style="font-size:12px;font-weight:600;color:var(--n-700);margin-bottom:12px">Participants</div>
+            <div id="participants-list" class="participant-list"></div>
+            <button id="btn-add-obs" class="btn btn-ghost btn-sm" style="margin-top:10px;display:none"
+              onclick="ouvrirModalObs()">+ Ajouter un observateur</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── MODAL OBSERVATEUR ── -->
+<div id="modal-obs" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Ajouter un observateur</span>
+      <button class="modal-close" onclick="fermerModal('modal-obs')">✕</button>
+    </div>
+    <div class="modal-body" id="modal-obs-list"></div>
+  </div>
+</div>
+
+
+<script src="js/technicien.js"></script>
+</body>
+</html>

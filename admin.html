@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GetionTickets — Administration</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">GT</div>
+      <span class="logo-text">GetionTickets</span>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-role" style="color:var(--warning)">Administrateur</div>
+      <div class="sidebar-name">Sophie Laurent</div>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="showSection('dashboard', this)">
+        <span class="nav-icon">▦</span> Tableau de bord
+      </button>
+      <button class="nav-item" onclick="showSection('entreprises', this)">
+        <span class="nav-icon">◈</span> Entreprises
+      </button>
+      <button class="nav-item" onclick="showSection('utilisateurs', this)">
+        <span class="nav-icon">◉</span> Utilisateurs
+      </button>
+      <button class="nav-item" onclick="showSection('techniciens', this)">
+        <span class="nav-icon">⚙</span> Techniciens
+      </button>
+    </nav>
+    <a href="index.html" class="nav-item nav-logout">⏻ &nbsp;Se déconnecter</a>
+    <div class="sidebar-footer">v1.0.0</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ════════════════════════════════════
+         SECTION : DASHBOARD
+    ════════════════════════════════════ -->
+    <section id="sec-dashboard" class="section active">
+      <div class="page-header">
+        <p class="page-eyebrow">Administration</p>
+        <h1 class="page-title">Tableau de bord</h1>
+        <p class="page-subtitle">Vue d'ensemble du système GetionTickets.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat-card">
+          <div class="stat-label">Entreprises actives</div>
+          <div class="stat-value" style="color:var(--primary-500)" id="stat-entreprises">3</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Utilisateurs clients</div>
+          <div class="stat-value" style="color:var(--info)" id="stat-utilisateurs">5</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Techniciens actifs</div>
+          <div class="stat-value" style="color:var(--success)" id="stat-techniciens">4</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Comptes inactifs</div>
+          <div class="stat-value" style="color:var(--warning)" id="stat-inactifs">2</div>
+        </div>
+      </div>
+
+      <!-- Actions rapides + dernières entreprises -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="card">
+          <div style="font-size:14px;font-weight:600;color:var(--n-900);margin-bottom:16px">Actions rapides</div>
+          <div class="gap-stack" style="gap:8px">
+            <button class="btn btn-secondary" style="justify-content:flex-start;width:100%;gap:12px"
+              onclick="ouvrirModal('modal-entreprise')">
+              <span style="width:28px;height:28px;border-radius:8px;background:var(--primary-50);color:var(--primary-500);display:flex;align-items:center;justify-content:center">◈</span>
+              Créer une entreprise
+            </button>
+            <button class="btn btn-secondary" style="justify-content:flex-start;width:100%;gap:12px"
+              onclick="ouvrirModal('modal-utilisateur')">
+              <span style="width:28px;height:28px;border-radius:8px;background:var(--info-light);color:var(--info);display:flex;align-items:center;justify-content:center">◉</span>
+              Créer un utilisateur client
+            </button>
+            <button class="btn btn-secondary" style="justify-content:flex-start;width:100%;gap:12px"
+              onclick="ouvrirModal('modal-technicien')">
+              <span style="width:28px;height:28px;border-radius:8px;background:var(--success-light);color:var(--success);display:flex;align-items:center;justify-content:center">⚙</span>
+              Créer un technicien
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:14px;font-weight:600;color:var(--n-900);margin-bottom:16px">Entreprises récentes</div>
+          <div id="dash-entreprises"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION : ENTREPRISES
+    ════════════════════════════════════ -->
+    <section id="sec-entreprises" class="section">
+      <div class="page-header">
+        <p class="page-eyebrow">Administration</p>
+        <div class="page-header-row">
+          <div>
+            <h1 class="page-title">Entreprises</h1>
+            <p class="page-subtitle">Gérez les entreprises clientes du système.</p>
+          </div>
+          <button class="btn btn-primary" onclick="ouvrirModal('modal-entreprise')">+ Nouvelle entreprise</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Entreprise</th><th>Secteur</th><th>Utilisateurs</th><th>Email</th><th>Statut</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="tbody-entreprises"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION : UTILISATEURS
+    ════════════════════════════════════ -->
+    <section id="sec-utilisateurs" class="section">
+      <div class="page-header">
+        <p class="page-eyebrow">Administration</p>
+        <div class="page-header-row">
+          <div>
+            <h1 class="page-title">Utilisateurs clients</h1>
+            <p class="page-subtitle">Gérez les comptes utilisateurs et leurs accès.</p>
+          </div>
+          <button class="btn btn-primary" onclick="ouvrirModal('modal-utilisateur')">+ Nouveau compte</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Utilisateur</th><th>Email</th><th>Entreprise</th><th>Statut</th><th>Créé le</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="tbody-utilisateurs"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION : TECHNICIENS
+    ════════════════════════════════════ -->
+    <section id="sec-techniciens" class="section">
+      <div class="page-header">
+        <p class="page-eyebrow">Administration</p>
+        <div class="page-header-row">
+          <div>
+            <h1 class="page-title">Techniciens</h1>
+            <p class="page-subtitle">Gérez les comptes techniciens et leurs rôles techniques.</p>
+          </div>
+          <button class="btn btn-primary" onclick="ouvrirModal('modal-technicien')">+ Nouveau technicien</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Technicien</th><th>Email</th><th>Rôles</th><th>Statut</th><th>Créé le</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="tbody-techniciens"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MODALS
+════════════════════════════════════════════════ -->
+
+<!-- Modal : Nouvelle entreprise -->
+<div id="modal-entreprise" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Nouvelle entreprise</span>
+      <button class="modal-close" onclick="fermerModal('modal-entreprise')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>Nom *</label><input id="e-nom" class="input" placeholder="Ex. TechCorp SA"/></div>
+      <div class="form-group"><label>Secteur</label><input id="e-secteur" class="input" placeholder="Ex. Technologie"/></div>
+      <div class="form-group"><label>Email de contact</label><input id="e-email" class="input" type="email" placeholder="contact@entreprise.fr"/></div>
+      <span id="e-err" class="input-error" style="display:none">Le nom est requis.</span>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="fermerModal('modal-entreprise')">Annuler</button>
+        <button class="btn btn-primary" onclick="creerEntreprise()">Créer l'entreprise</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal : Nouveau compte utilisateur -->
+<div id="modal-utilisateur" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Nouveau compte utilisateur</span>
+      <button class="modal-close" onclick="fermerModal('modal-utilisateur')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Prénom *</label><input id="u-prenom" class="input" placeholder="Marie"/></div>
+        <div class="form-group"><label>Nom *</label><input id="u-nom" class="input" placeholder="Dupont"/></div>
+      </div>
+      <div class="form-group"><label>Email *</label><input id="u-email" class="input" type="email" placeholder="marie@entreprise.fr"/></div>
+      <div class="form-group">
+        <label>Entreprise</label>
+        <select id="u-entreprise" class="select"></select>
+      </div>
+      <div class="alert alert-warning">
+        <span class="alert-icon">⚠</span>
+        <div>Un email de bienvenue avec les identifiants sera envoyé automatiquement.</div>
+      </div>
+      <span id="u-err" class="input-error" style="display:none">Prénom et email requis.</span>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="fermerModal('modal-utilisateur')">Annuler</button>
+        <button class="btn btn-primary" onclick="creerUtilisateur()">Créer le compte</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal : Nouveau technicien -->
+<div id="modal-technicien" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Nouveau technicien</span>
+      <button class="modal-close" onclick="fermerModal('modal-technicien')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Prénom *</label><input id="tech-prenom" class="input" placeholder="Marc"/></div>
+        <div class="form-group"><label>Nom</label><input id="tech-nom" class="input" placeholder="Dubois"/></div>
+      </div>
+      <div class="form-group"><label>Email *</label><input id="tech-email" class="input" type="email" placeholder="marc@support.fr"/></div>
+      <div class="form-group">
+        <label>Rôles techniques</label>
+        <div id="roles-checkboxes" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"></div>
+      </div>
+      <span id="tech-err" class="input-error" style="display:none">Prénom et email requis.</span>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="fermerModal('modal-technicien')">Annuler</button>
+        <button class="btn btn-primary" onclick="creerTechnicien()">Créer le technicien</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal : Réinitialiser mot de passe -->
+<div id="modal-reset" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Réinitialiser le mot de passe</span>
+      <button class="modal-close" onclick="fermerModal('modal-reset')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--n-700)">
+        Un nouveau mot de passe temporaire sera envoyé à <strong id="reset-email"></strong>.
+        L'utilisateur devra le modifier à sa prochaine connexion.
+      </p>
+      <div class="alert alert-warning">
+        <span class="alert-icon">⚠</span>
+        <div>Cette action est irréversible. L'ancien mot de passe sera immédiatement invalidé.</div>
+      </div>
+      <div class="alert alert-success" id="reset-success" style="display:none">
+        <span class="alert-icon">✓</span>
+        <div>Mot de passe réinitialisé avec succès. L'email a été envoyé.</div>
+      </div>
+      <div class="modal-footer" id="reset-footer">
+        <button class="btn btn-ghost" onclick="fermerModal('modal-reset')">Annuler</button>
+        <button class="btn btn-danger" onclick="confirmerReset()">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="js/admin.js"></script>
+</body>
+</html>
